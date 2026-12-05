@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <!-- Page metadata -->
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Sign in | Laluan internship tracker</title>
+        <meta name="description" content="Laluan helps final-year students track internship applications, interviews and offers in one place.">
+        <meta name="author" content="Adila Humaira">
+        <meta name="keywords" content="internship tracker, industrial training, latihan industri, IMS566, UiTM">
+        <meta property="og:title" content="Laluan internship tracker">
+        <meta property="og:description" content="Track every internship application from sent to signed.">
+        <meta name="theme-color" content="#14213d">
+        <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+        <!-- Bootstrap, icons, and fonts -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link href="css/style.css" rel="stylesheet">
+
+        <!-- Load the saved theme before the page appears -->
+        <script src="js/theme.js"></script>
+    </head>
+
+    <body>
+        <main class="auth">
+            <!-- Sign-in and registration panel -->
+            <section class="auth-form-side" aria-labelledby="authTitle">
+                <div class="auth-top">
+                    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Laluan</a>
+                    <button class="btn btn-icon theme-toggle" type="button" id="themeToggle" aria-label="Switch to night mode" title="Switch to night mode">
+                        <i class="bi bi-moon-stars"></i>
+                    </button>
+                </div>
+
+                <div class="auth-form-wrap">
+                    <div class="auth-tabs" role="tablist" aria-label="Account">
+                        <button id="tab-login" role="tab" aria-selected="true" aria-controls="panel-login">Sign in</button>
+                        <button id="tab-register" role="tab" aria-selected="false" aria-controls="panel-register">Create account</button>
+                    </div>
+
+                    <!-- Sign-in form -->
+                    <div id="panel-login" role="tabpanel" aria-labelledby="tab-login">
+                        <h1 id="authTitle" class="mb-2">Welcome back</h1>
+                        <p class="text-muted-ink mb-4">Sign in to see where your internship applications stand.</p>
+
+                        <div id="loginAlert" class="form-alert mb-3 d-none" role="alert" aria-live="assertive"></div>
+
+                        <form id="loginForm" novalidate>
+                            <div class="mb-3">
+                                <label class="form-label" for="loginUser">Username</label>
+                                <input class="form-control" id="loginUser" name="username" autocomplete="username" autocapitalize="none">
+                                <div class="invalid-feedback"></div>
+                            </div>
+
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between">
+                                    <label class="form-label" for="loginPass">Password</label>
+                                    <button type="button" class="btn btn-link p-0 small text-decoration-none" id="togglePass" aria-controls="loginPass">Show</button>
+                                </div>
+                                <input class="form-control" id="loginPass" name="password" type="password" autocomplete="current-password">
+                                <div class="invalid-feedback"></div>
+                            </div>
+
+                            <button class="btn btn-primary w-100 py-2 mt-2" type="submit">Sign in</button>
+                        </form>
+
+                        <p class="demo-hint mt-4 mb-0">
+                            Demo account with sample data: username <code>student</code>, password <code>ims566</code>.
+                            Accounts you create start empty.
+                        </p>
+                    </div>
+
+                    <!-- Registration form for this browser -->
+                    <div id="panel-register" role="tabpanel" aria-labelledby="tab-register" hidden>
+                        <h1 class="mb-2">Create an account</h1>
+                        <p class="text-muted-ink mb-4">Your account starts empty: you add your own applications. Everything is saved in this browser only.</p>
+
+                        <form id="registerForm" novalidate>
+                            <div class="mb-3">
+                                <label class="form-label" for="regName">Full name</label>
+                                <input class="form-control" id="regName" name="name" autocomplete="name">
+                                <div class="invalid-feedback"></div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label" for="regUser">Username</label>
+                                <input class="form-control" id="regUser" name="username" autocomplete="username" autocapitalize="none">
+                                <div class="invalid-feedback"></div>
+                            </div>
+
+                            <div class="row g-3 mb-3">
+                                <div class="col-sm-6">
+                                    <label class="form-label" for="regPass">Password</label>
+                                    <input class="form-control" id="regPass" name="password" type="password" autocomplete="new-password">
+                                    <div class="invalid-feedback"></div>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <label class="form-label" for="regConfirm">Confirm password</label>
+                                    <input class="form-control" id="regConfirm" name="confirm" type="password" autocomplete="new-password">
+                                    <div class="invalid-feedback"></div>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-primary w-100 py-2 mt-2" type="submit">Create account</button>
+                        </form>
+                    </div>
+                </div>
+
+                <p class="small text-muted-ink mb-0">IMS566 individual project by Adila Humaira.</p>
+            </section>
+
+            <!-- Application stages illustration -->
+            <aside class="auth-art" aria-hidden="true">
+                <svg class="path-svg" viewBox="0 0 520 360" fill="none">
+                    <path d="M30 320 C 140 320, 120 220, 220 220 S 300 120, 380 120 S 470 40, 500 40"
+                        stroke="#33415f" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+                    <g font-family="Public Sans, sans-serif" font-size="14" font-weight="600">
+                        <circle cx="30" cy="320" r="14" fill="#7c879c"/>
+                        <text x="52" y="325" fill="#c6cde0">Applied</text>
+                        <circle cx="220" cy="220" r="14" fill="#2b44d6"/>
+                        <text x="242" y="225" fill="#c6cde0">Interview</text>
+                        <circle cx="380" cy="120" r="14" fill="#ffd23f"/>
+                        <text x="402" y="125" fill="#c6cde0">Offer</text>
+                        <circle cx="500" cy="40" r="18" fill="#1f8a5b"/>
+                        <text x="430" y="20" fill="#fff">Placed</text>
+                    </g>
+                </svg>
+                <div>
+                    <h2>Know where every application stands.</h2>
+                    <p>From the first email to the offer letter, keep your industrial training search in one place and never miss an interview again.</p>
+                </div>
+            </aside>
+        </main>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="js/auth.js"></script>
+        <script src="js/login.js"></script>
+    </body>
+</html>
